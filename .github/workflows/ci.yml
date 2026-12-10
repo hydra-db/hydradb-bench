@@ -16,8 +16,11 @@ jobs:
         with:
           python-version: "3.12"
 
+      # Pinned so a new ruff release cannot fail main without a code change.
+      # ruff 0.17 started to format code blocks in .claude/skills/*.md.
+      # Keep this in step with the ruff floor in pyproject.toml.
       - name: Install ruff
-        run: pip install ruff
+        run: pip install "ruff==0.15.10"
 
       - name: Run linting
         run: ruff check .
